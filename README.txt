@@ -1,3 +1,11 @@
+HYDRO BUILDER 3D — V3.1 iPAD HOTFIX
+
+Fixes:
+- Browser-resolvable Three.js import map for GitHub Pages/Safari.
+- iPad touch UI no longer selects text on taps/long-presses.
+- Service-worker cache bumped so the broken V3 build is replaced.
+- Startup diagnostic appears if the 3D engine fails to load.
+
 HYDRO BUILDER 3D — V3
 
 This is the game-style rebuild.

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+window.__HYDRO_BOOTED = true;
 
 const $=id=>document.getElementById(id);
 const canvas=$('world');

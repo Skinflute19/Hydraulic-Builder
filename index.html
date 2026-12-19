@@ -19,7 +19,7 @@
   <div class="topHud glass">
     <div class="brandBlock">
       <div class="logo">↺</div>
-      <div><div class="brand">HYDRO BUILDER</div><div class="version">3D sandbox · V3</div></div>
+      <div><div class="brand">HYDRO BUILDER</div><div class="version">3D sandbox · V3.1</div></div>
     </div>
     <div class="topBtns">
       <button id="cameraBtn" class="hudBtn" title="Toggle camera">◈ <span>Camera</span></button>
@@ -88,7 +88,7 @@
 
   <div id="projectMenu" class="modal hidden">
     <div class="modalCard glass">
-      <div class="drawerHead"><div><b>PROJECT</b><span>Hydro Builder V3</span></div><button id="closeMenu">×</button></div>
+      <div class="drawerHead"><div><b>PROJECT</b><span>Hydro Builder V3.1</span></div><button id="closeMenu">×</button></div>
       <button id="newBtn">New project</button>
       <button id="demoBtn">Load aquascape demo</button>
       <button id="exportBtn">Export project JSON</button>
@@ -99,6 +99,27 @@
 
   <div id="toast" class="toast"></div>
 </div>
-<script type="module" src="./game.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  }
+}
+</script>
+<script>
+(() => {
+  const splash = document.getElementById('splash');
+  const msg = splash?.querySelector('small');
+  window.__HYDRO_BOOTED = false;
+  window.addEventListener('error', e => {
+    if (!window.__HYDRO_BOOTED && msg) msg.textContent = 'ENGINE ERROR: ' + (e.message || 'JavaScript failed to start');
+  });
+  setTimeout(() => {
+    if (!window.__HYDRO_BOOTED && msg) msg.textContent = 'ENGINE DID NOT START — reload once while online.';
+  }, 5000);
+})();
+</script>
+<script type="module" src="./game.js?v=3.1"></script>
 </body>
 </html>
