@@ -3,179 +3,102 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-  <meta name="theme-color" content="#0b1116" />
+  <meta name="theme-color" content="#071019" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Hydro Home" />
-  <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="icons/icon-180.png" />
-  <link rel="stylesheet" href="styles.css" />
-  <title>Hydro Home Designer</title>
+  <meta name="apple-mobile-web-app-title" content="Hydro Builder" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>Hydro Builder 3D</title>
 </head>
 <body>
-  <div id="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brandMark">↺</div>
-        <div>
-          <h1>Hydro Home Designer</h1>
-          <div class="sub">iPad hydraulic sandbox · V2 PWA</div>
-        </div>
-      </div>
-      <div class="topActions">
-        <button id="undoBtn" class="ghost">Undo</button>
-        <button id="saveBtn" class="ghost">Save</button>
-        <button id="exportBtn" class="ghost">Export</button>
-        <label class="ghost fileLabel">Import<input id="importInput" type="file" accept="application/json,.json" hidden /></label>
-        <button id="demoBtn" class="accent">Load Demo</button>
-      </div>
-    </header>
+<div id="game">
+  <canvas id="world" aria-label="3D hydraulic builder"></canvas>
 
-    <main class="workspace">
-      <aside class="leftPanel panel">
-        <section>
-          <h2>Build mode</h2>
-          <div class="segmented vertical" id="modeButtons">
-            <button data-mode="room" class="active">Room draw</button>
-            <button data-mode="pipe">Plumbing draw</button>
-            <button data-mode="parts">Parts install</button>
-            <button data-mode="select">Select / move</button>
-          </div>
-        </section>
-
-        <section>
-          <h2>View</h2>
-          <div class="segmented">
-            <button id="view2DBtn" class="active">2D</button>
-            <button id="view3DBtn">3D</button>
-          </div>
-          <div id="view3DControls" class="miniGrid hidden">
-            <label>Yaw <input id="yawInput" type="range" min="-60" max="60" value="32" /></label>
-            <label>Pitch <input id="pitchInput" type="range" min="18" max="65" value="38" /></label>
-          </div>
-        </section>
-
-        <section>
-          <h2>Room</h2>
-          <label class="field">Ceiling height
-            <div><input id="roomHeight" type="number" min="1.8" max="8" step="0.1" value="2.7" /><span>m</span></div>
-          </label>
-          <label class="field">Grid scale
-            <select id="gridScale">
-              <option value="0.25">0.25 m</option>
-              <option value="0.5" selected>0.5 m</option>
-              <option value="1">1.0 m</option>
-            </select>
-          </label>
-        </section>
-
-        <section id="routeSection">
-          <h2>Current pipe run</h2>
-          <label class="field">Elevation
-            <select id="pipeElevationPreset">
-              <option value="0.15">Floor · 0.15 m</option>
-              <option value="0.8">Low wall · 0.8 m</option>
-              <option value="1.4">Mid wall · 1.4 m</option>
-              <option value="2.4" selected>Ceiling-ish · 2.4 m</option>
-              <option value="custom">Custom</option>
-            </select>
-          </label>
-          <label class="field" id="customElevationWrap" hidden>Custom elevation
-            <div><input id="customElevation" type="number" min="0" max="8" step="0.05" value="2.4" /><span>m</span></div>
-          </label>
-          <label class="field">Diameter
-            <select id="pipeDiameter">
-              <option value="25">25 mm</option>
-              <option value="40">40 mm</option>
-              <option value="50">50 mm</option>
-              <option value="75" selected>75 mm</option>
-              <option value="100">100 mm</option>
-            </select>
-          </label>
-          <label class="field">Target flow
-            <div><input id="targetFlow" type="number" min="50" max="30000" step="50" value="1200" /><span>L/h</span></div>
-          </label>
-          <button id="newRunBtn" class="wide ghost">New pipe run</button>
-        </section>
-
-        <section>
-          <h2>Parts</h2>
-          <p class="hint">Drag onto the canvas, or tap a part then tap the canvas.</p>
-          <div id="partsPalette" class="partsPalette"></div>
-        </section>
-      </aside>
-
-      <section class="centerStage">
-        <div class="canvasTop">
-          <div>
-            <strong id="modeTitle">Room draw</strong>
-            <span id="modeHint">Draw one continuous room footprint with your finger or Apple Pencil.</span>
-          </div>
-          <button id="clearCurrentBtn" class="ghost small">Clear current</button>
-        </div>
-        <div id="canvasWrap" class="canvasWrap">
-          <canvas id="designCanvas" aria-label="Hydraulic design canvas"></canvas>
-          <div id="canvasBadge" class="canvasBadge">2D plan · Room draw</div>
-          <div id="toast" class="toast" role="status" aria-live="polite"></div>
-        </div>
-        <div class="canvasFooter">
-          <span>Tip: Pencil/finger drawing stays inside the canvas; the page will not scroll while drawing.</span>
-          <span id="coords">—</span>
-        </div>
-      </section>
-
-      <aside class="rightPanel panel">
-        <section>
-          <h2>System inspector</h2>
-          <div class="metricGrid">
-            <div><span>Room area</span><strong id="roomArea">0 m²</strong></div>
-            <div><span>Room volume</span><strong id="roomVolume">0 m³</strong></div>
-            <div><span>Total pipe</span><strong id="pipeLength">0 m</strong></div>
-            <div><span>Pipe water</span><strong id="pipeWater">0 L</strong></div>
-            <div><span>Velocity</span><strong id="velocity">0 m/s</strong></div>
-            <div><span>Friction head</span><strong id="frictionHead">0 m</strong></div>
-            <div><span>Static head</span><strong id="staticHead">0 m</strong></div>
-            <div><span>TDH estimate</span><strong id="tdh">0 m</strong></div>
-          </div>
-        </section>
-
-        <section>
-          <h2>Pump model</h2>
-          <label class="field">Max flow
-            <div><input id="pumpMaxFlow" type="number" min="100" max="50000" step="100" value="4000" /><span>L/h</span></div>
-          </label>
-          <label class="field">Shutoff head
-            <div><input id="pumpMaxHead" type="number" min="0.5" max="30" step="0.1" value="5.5" /><span>m</span></div>
-          </label>
-          <label class="switchRow"><input id="openReturn" type="checkbox" checked /><span>Open waterfall return</span></label>
-          <p class="hint">Open return adds elevation head. A fully flooded closed loop mostly fights friction after priming.</p>
-        </section>
-
-        <section>
-          <button id="simulateBtn" class="wide accent">Run stability check</button>
-          <div id="scoreBox" class="scoreBox">
-            <div class="muted">Draw a system, then test it.</div>
-          </div>
-        </section>
-
-        <section>
-          <h2>Installed parts</h2>
-          <div id="installedParts" class="installedParts muted">None yet.</div>
-        </section>
-
-        <section>
-          <h2>Run summary</h2>
-          <div id="runSummary" class="installedParts muted">No pipe runs yet.</div>
-        </section>
-      </aside>
-    </main>
-
-    <footer class="statusBar">
-      <span id="saveState">Unsaved project</span>
-      <span>Concept simulator only · verify real builds with proper engineering</span>
-    </footer>
+  <div class="topHud glass">
+    <div class="brandBlock">
+      <div class="logo">↺</div>
+      <div><div class="brand">HYDRO BUILDER</div><div class="version">3D sandbox · V3</div></div>
+    </div>
+    <div class="topBtns">
+      <button id="cameraBtn" class="hudBtn" title="Toggle camera">◈ <span>Camera</span></button>
+      <button id="undoBtn" class="hudBtn" title="Undo">↶ <span>Undo</span></button>
+      <button id="saveBtn" class="hudBtn" title="Save">▣ <span>Save</span></button>
+      <button id="menuBtn" class="hudBtn" title="Project menu">☰</button>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <div id="mission" class="mission glass">
+    <div class="missionTitle">SYSTEM STATUS</div>
+    <div class="bars"><div><span>Flow</span><b id="flowRead">0 L/h</b></div><div><span>TDH</span><b id="headRead">0.0 m</b></div><div><span>Score</span><b id="scoreRead">—</b></div></div>
+  </div>
+
+  <div id="hint" class="hint glass">Draw your room footprint with one finger.</div>
+
+  <div id="elevationHud" class="elevation glass hidden">
+    <div class="elevLabel"><span>PIPE HEIGHT</span><b id="elevRead">2.4 m</b></div>
+    <input id="elevSlider" type="range" min="0.1" max="3.0" step="0.05" value="2.4" orient="vertical" />
+    <div class="elevPresets">
+      <button data-e="0.15">Floor</button><button data-e="1.2">Wall</button><button data-e="2.4">Ceiling</button>
+    </div>
+  </div>
+
+  <div id="partsDrawer" class="drawer leftDrawer glass hidden" aria-label="Parts drawer">
+    <div class="drawerHead"><div><b>PARTS</b><span>Drag into the room</span></div><button id="closeParts">×</button></div>
+    <div class="tabs" id="partTabs"></div>
+    <div id="partsGrid" class="partsGrid"></div>
+  </div>
+
+  <div id="inspectDrawer" class="drawer rightDrawer glass hidden">
+    <div class="drawerHead"><div><b id="inspectName">OBJECT</b><span id="inspectSub">Selected</span></div><button id="closeInspect">×</button></div>
+    <div id="inspectBody" class="inspectBody"></div>
+  </div>
+
+  <div id="testPanel" class="testPanel glass hidden">
+    <div class="testHead"><div><b>HYDRAULIC TEST</b><span id="testGrade">Concept check</span></div><button id="closeTest">×</button></div>
+    <div class="scoreRing"><div id="bigScore">0</div><span>/100</span></div>
+    <div class="testStats">
+      <div><span>Total pipe</span><b id="testLen">0 m</b></div>
+      <div><span>Water volume</span><b id="testVol">0 L</b></div>
+      <div><span>Velocity</span><b id="testVel">0 m/s</b></div>
+      <div><span>Operating flow</span><b id="testOpFlow">0 L/h</b></div>
+    </div>
+    <div id="testMessages" class="testMessages"></div>
+  </div>
+
+  <nav class="toolDock glass" aria-label="Build tools">
+    <button class="tool active" data-mode="room"><span class="ico">⌂</span><span>ROOM</span></button>
+    <button class="tool" data-mode="pipe"><span class="ico">〰</span><span>PIPE</span></button>
+    <button class="tool" data-mode="parts"><span class="ico">▦</span><span>PARTS</span></button>
+    <button class="tool" data-mode="inspect"><span class="ico">◎</span><span>INSPECT</span></button>
+    <button class="tool test" data-mode="test"><span class="ico">▶</span><span>TEST</span></button>
+  </nav>
+
+  <div id="splash" class="splash">
+    <div class="splashCard glass">
+      <div class="splashLogo">↺</div>
+      <h1>HYDRO BUILDER</h1>
+      <p>Design a room. Build the water loop. Make it survive physics.</p>
+      <button id="newProject" class="primary">NEW PROJECT</button>
+      <button id="demoProject">LOAD AQUASCAPE DEMO</button>
+      <small>Finger + Apple Pencil optimized · 3D WebGL</small>
+    </div>
+  </div>
+
+  <div id="projectMenu" class="modal hidden">
+    <div class="modalCard glass">
+      <div class="drawerHead"><div><b>PROJECT</b><span>Hydro Builder V3</span></div><button id="closeMenu">×</button></div>
+      <button id="newBtn">New project</button>
+      <button id="demoBtn">Load aquascape demo</button>
+      <button id="exportBtn">Export project JSON</button>
+      <label class="fileButton">Import project JSON<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+      <button id="clearSaveBtn" class="danger">Delete saved project</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script type="module" src="./game.js"></script>
 </body>
 </html>

@@ -1,16 +1,14 @@
 {
-  "name":"Hydro Home Designer",
-  "short_name":"Hydro Home",
-  "description":"iPad-first hydraulic system design sandbox for rooms and decorative closed-loop water systems.",
+  "name":"Hydro Builder 3D",
+  "short_name":"Hydro Builder",
   "start_url":"./",
   "scope":"./",
   "display":"standalone",
   "orientation":"any",
-  "background_color":"#0b1116",
-  "theme_color":"#0b1116",
+  "background_color":"#061019",
+  "theme_color":"#071019",
   "icons":[
-    {"src":"icons/icon-180.png","sizes":"180x180","type":"image/png"},
-    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
-    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png"}
   ]
 }
